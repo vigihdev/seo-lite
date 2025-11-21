@@ -1,0 +1,10 @@
+# packages/oprn-graph.yaml
+
+services:
+  open-graph.dto:
+    parent: wpseo.dto.prototype
+    tags: ["wpseo.dto"]
+    arguments:
+      $name: "open-graph"
+      $classDto: 'Vigihdev\WpSeoLite\Renderers\OpenGraph\OpenGraphRenderer'
+      $pathDto: "%env(WP_SEO_LITE_OPEN_GRAPH_STORAGE)%/open-graph.json"

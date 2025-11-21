@@ -1,0 +1,103 @@
+# packages/schema-org.yaml
+
+parameters:
+  local.stroge: "%env(WP_SEO_LITE_SCHEMA_ORG_LOCAL_BUSINESS_STORAGE)%"
+
+services:
+  address.dto:
+    parent: wpseo.dto.factory.prototype
+    arguments:
+      $classDto: 'Vigihdev\WpSeoLite\DTOs\SchemaOrg\LocalBusiness\PostalAddressDto'
+      $pathDto: "%local.stroge%/postal-address.json"
+
+  geo.dto:
+    parent: wpseo.dto.factory.prototype
+    arguments:
+      $classDto: 'Vigihdev\WpSeoLite\DTOs\SchemaOrg\LocalBusiness\GeoCoordinatesDto'
+      $pathDto: "%local.stroge%/geo-coordinates.json"
+
+  aggregate-rating.dto:
+    parent: wpseo.dto.factory.prototype
+    arguments:
+      $classDto: 'Vigihdev\WpSeoLite\DTOs\SchemaOrg\AggregateRatingDto'
+      $pathDto: "%local.stroge%/aggregate-rating.json"
+
+  business-profile.dto:
+    parent: wpseo.dto.factory.prototype
+    arguments:
+      $classDto: 'Vigihdev\WpSeoLite\DTOs\SchemaOrg\LocalBusiness\LocalBusinessProfileDto'
+      $pathDto: "%local.stroge%/business-profile.json"
+
+  opening-hours.dto:
+    parent: wpseo.dto.factory.prototype
+    arguments:
+      $classDto: 'Vigihdev\WpSeoLite\DTOs\SchemaOrg\LocalBusiness\OpeningHoursSpecificationDto'
+      $pathDto: "%local.stroge%/opening-hours.json"
+
+  review.dto:
+    parent: wpseo.dto.factory.prototype
+    arguments:
+      $classDto: 'Vigihdev\WpSeoLite\DTOs\SchemaOrg\ReviewDto'
+      $pathDto: "%local.stroge%/review.json"
+
+  web-site.dto:
+    parent: wpseo.dto.factory.prototype
+    arguments:
+      $classDto: 'Vigihdev\WpSeoLite\DTOs\SchemaOrg\WebSiteDto'
+      $pathDto: "%env(WP_SEO_LITE_SCHEMA_ORG_STORAGE)%/web-site.json"
+
+  Vigihdev\WpSeoLite\Contracts\Renderers\WebSiteRendererInterface:
+    class: 'Vigihdev\WpSeoLite\Renderers\SchemaOrg\WebSiteRenderer'
+    public: true
+    arguments:
+      $webSite: "@web-site.dto"
+
+  # organization
+  organization.dto:
+    parent: wpseo.dto.factory.prototype
+    arguments:
+      $classDto: 'Vigihdev\WpSeoLite\DTOs\SchemaOrg\OrganizationDto'
+      $pathDto: "%env(WP_SEO_LITE_SCHEMA_ORG_STORAGE)%/organization.json"
+
+  Vigihdev\WpSeoLite\Contracts\Renderers\OrganizationRendererInterface:
+    class: 'Vigihdev\WpSeoLite\Renderers\SchemaOrg\OrganizationRenderer'
+    public: true
+    arguments:
+      $organization: "@organization.dto"
+
+  # news-article
+  news-article.dto:
+    parent: wpseo.dto.factory.prototype
+    arguments:
+      $classDto: 'Vigihdev\WpSeoLite\DTOs\SchemaOrg\NewsArticleDto'
+      $pathDto: "%env(WP_SEO_LITE_SCHEMA_ORG_STORAGE)%/news-article.json"
+
+  Vigihdev\WpSeoLite\Contracts\Renderers\NewsArticleRendererInterface:
+    class: 'Vigihdev\WpSeoLite\Renderers\SchemaOrg\NewsArticleRenderer'
+    public: true
+    arguments:
+      $newsArticle: "@news-article.dto"
+
+  # breadcrumb-list
+  breadcrumb-list.dto:
+    parent: wpseo.dto.prototype
+    arguments:
+      $name: "breadcrumb-list"
+      $classDto: 'Vigihdev\WpSeoLite\Renderers\SchemaOrg\BreadcrumbListRenderer'
+      $pathDto: "%env(WP_SEO_LITE_SCHEMA_ORG_STORAGE)%/breadcrumb-list.json"
+
+  # Vigihdev\WpSeoLite\Contracts\Renderers\BreadcrumbListRendererInterface:
+  #   class: 'Vigihdev\WpSeoLite\Renderers\SchemaOrg\BreadcrumbListRenderer'
+  #   public: true
+  #   arguments:
+  #     $newsArticle: "@breadcrumb-list.dto"
+
+  Vigihdev\WpSeoLite\Contracts\Renderers\LocalBusinessRendererInterface:
+    public: true
+    class: 'Vigihdev\WpSeoLite\Renderers\SchemaOrg\LocalBusinessRenderer'
+    arguments:
+      $businessProfile: "@business-profile.dto"
+      $geo: "@geo.dto"
+      $aggregateRating: "@aggregate-rating.dto"
+      $openingHours: "@opening-hours.dto"
+      $review: "@review.dto"

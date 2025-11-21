@@ -1,0 +1,26 @@
+# packages/meta.yaml
+
+services:
+  meta-tag.dto:
+    parent: wpseo.dto.prototype
+    tags: ["wpseo.dto"]
+    arguments:
+      $name: "meta-tag"
+      $classDto: 'Vigihdev\WpSeoLite\Renderers\Meta\MetaTagRenderer'
+      $pathDto: "%env(WP_SEO_LITE_META_STORAGE)%/meta-tag.json"
+
+  meta-link.dto:
+    parent: wpseo.dto.prototype
+    tags: ["wpseo.dto"]
+    arguments:
+      $name: "meta-link"
+      $classDto: 'Vigihdev\WpSeoLite\Renderers\Meta\MetaLinkRenderer'
+      $pathDto: "%env(WP_SEO_LITE_META_STORAGE)%/meta-link.json"
+
+  seo-meta.dto:
+    parent: wpseo.dto.prototype
+    tags: ["wpseo.dto"]
+    arguments:
+      $name: "seo-meta"
+      $classDto: 'Vigihdev\WpSeoLite\Renderers\Meta\SeoMetaRenderer'
+      $pathDto: "%env(WP_SEO_LITE_META_STORAGE)%/seo-meta.json"

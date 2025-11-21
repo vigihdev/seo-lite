@@ -1,0 +1,18 @@
+# packages/_template.dto.yaml
+services:
+  wpseo.dto.prototype:
+    abstract: true
+    class: 'Vigihdev\WpSeoLite\Service\WpSeoLiteDtoService'
+    arguments:
+      $name: ~
+      $classDto: ~
+      $pathDto: ~
+
+  wpseo.dto.factory.prototype:
+    abstract: true
+    class: 'Vigihdev\WpSeoLite\Service\TransformerWpSeoLiteDtoService'
+    factory:
+      ['Vigihdev\WpSeoLite\Service\TransformerWpSeoLiteDtoService', create]
+    arguments:
+      $classDto: ~
+      $pathDto: ~

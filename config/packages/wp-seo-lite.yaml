@@ -1,0 +1,13 @@
+# packages/wp-seo-lite.yaml
+imports:
+  - { resource: "_template.dto.yaml" }
+  - { resource: "schema-org.yaml" }
+  - { resource: "meta.yaml" }
+  - { resource: "open-graph.yaml" }
+
+services:
+  Vigihdev\WpSeoLite\Contracts\WpSeoLiteDtoManagerInterface:
+    public: true
+    class: 'Vigihdev\WpSeoLite\Service\WpSeoLiteDtoManagerService'
+    arguments:
+      $dtoConfigs: !tagged_iterator "wpseo.dto"
